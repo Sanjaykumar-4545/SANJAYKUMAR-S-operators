@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Grade Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator-box {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            display: none;
+            text-align: center;
+        }
+
+        .result-text {
+            font-size: 1.1rem;
+            margin: 5px 0;
+            color: #333;
+        }
+
+        .pass { color: #28a745; font-weight: bold; }
+        .fail { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="calculator-box">
+    <h2>Grade Calculator</h2>
+    
+    <div class="input-group">
+        <label for="firstValue">First Value (e.g., Assignments Score %):</label>
+        <input type="number" id="firstValue" placeholder="Enter score (0-100)" min="0" max="100">
+    </div>
+
+    <div class="input-group">
+        <label for="secondValue">Second Value (e.g., Exam Score %):</label>
+        <input type="number" id="secondValue" placeholder="Enter score (0-100)" min="0" max="100">
+    </div>
+
+    <button onclick="calculateResult()">Calculate Result</button>
+
+    <div id="resultBox" class="result-box">
+        <div class="result-text">Average Score: <span id="finalScore">0</span>%</div>
+        <div class="result-text">Status: <span id="status">-</span></div>
+    </div>
+</div>
+
+<script>
+    function calculateResult() {
+        // 1. Grab the values from the inputs
+        const firstVal = parseFloat(document.getElementById('firstValue').value);
+        const secondVal = parseFloat(document.getElementById('secondValue').value);
+        
+        const resultBox = document.getElementById('resultBox');
+        const finalScoreText = document.getElementById('finalScore');
+        const statusText = document.getElementById('status');
+
+        // 2. Validate that both fields have numbers
+        if (isNaN(firstVal) || isNaN(secondVal)) {
+            alert("Please enter valid numbers in both fields.");
+            return;
+        }
+
+        // 3. Calculate the simple average of the two values
+        const average = (firstVal + secondVal) / 2;
+
+        // 4. Determine Pass/Fail status (Passing threshold set to 60%)
+        let status = "";
+        if (average >= 60) {
+            status = '<span class="pass">PASSED</span>';
+        } else {
+            status = '<span class="fail">FAILED</span>';
+        }
+
+        // 5. Display the results to the user
+        finalScoreText.innerText = average.toFixed(1);
+        statusText.innerHTML = status;
+        resultBox.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
